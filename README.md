@@ -47,9 +47,16 @@ curl http://localhost
 7. Create Week2-ALB in both public subnets with an HTTP:80 listener forwarding to Week2-TG.
 
 ## Health Check Settings
-Fill these in from Week2-TG > Health checks: Path ____, Port ____, Interval ____, Timeout ____, Healthy threshold ____, Unhealthy threshold ____, Success codes ____.
+| Setting | Value |
+|---|---|
+| Protocol / Path | HTTP, / |
+| Port | Traffic port (80) |
+| Healthy threshold | 5 consecutive successes |
+| Unhealthy threshold | 2 consecutive failures |
+| Timeout / Interval | 5 s / 30 s |
+| Success codes | 200 |
 
-The ALB sends requests to each target at the set interval. A target that fails repeatedly is marked unhealthy and new requests go to healthy targets. It returns after passing the checks again.
+The ALB sends requests to each target at the set interval. A target that fails 2 checks in a row (about 1 minute) is marked unhealthy and new requests go to healthy targets. It returns after 5 successful checks in a row (about 2.5 minutes).
 
 ## Validation and Test Results
 ```
